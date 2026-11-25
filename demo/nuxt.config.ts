@@ -5,7 +5,22 @@ const config: NuxtConfig = {
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
   css: ['~/assets/styles/index.css'],
-  modules: ['@nuxt/image', '@nuxtjs/sitemap', '@desource/phone-mask-nuxt'],
+  modules: ['@nuxt/image', '@nuxtjs/sitemap', '@desource/phone-mask-nuxt', '@desource/context7-widget-nuxt'],
+
+  context7Widget: {
+    defaults: {
+      widgetId: 'phone-mask-docs',
+      title: 'Phone Mask docs',
+      launcherLabel: 'Ask Docs AI',
+      placeholder: 'Ask about phone-mask...',
+      initialMessage: 'Ask about **phone-mask** setup, country detection, formatting, or framework integrations.',
+      position: 'bottom-right',
+      closeOnOutsideClick: true,
+      theme: 'dark',
+      preset: 'glass',
+      color: '#ffffff'
+    }
+  },
 
   vite: {
     optimizeDeps: {
@@ -27,20 +42,6 @@ const config: NuxtConfig = {
         { rel: 'icon', href: '/logo/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
         { rel: 'apple-touch-icon', href: '/logo/apple-touch-icon.png', sizes: '180x180' },
         { rel: 'manifest', href: '/site.webmanifest' }
-      ],
-      script: [
-        {
-          key: 'context7-widget',
-          src: '/vendor/context7-widget.fork.js',
-          defer: true,
-          tagPosition: 'bodyClose',
-          'data-library': '/desource-labs/phone-mask',
-          'data-api-url': 'https://context7.com',
-          'data-hide-default-button': 'true',
-          'data-position': 'bottom-right',
-          'data-placeholder': 'Ask about phone-mask...',
-          'data-color': '#4F46E5'
-        }
       ],
       meta: [
         // TODO: Uncomment fields below when ready

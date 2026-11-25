@@ -8,7 +8,7 @@
           <LiquidGlass actionable width="200">
             <NuxtLink class="link" to="/">← Back to Home</NuxtLink>
           </LiquidGlass>
-          <Context7Button ref="context7Button" variant="big" :ready="context7Ready" @toggle="toggleContext7" />
+          <Context7Button variant="big" />
         </div>
       </header>
 
@@ -512,9 +512,6 @@
 import { formatPhone } from '@desource/phone-mask-vue/core';
 import { getComponentExamples, getPlaygroundCode, type ExampleFramework } from '~/data/component-examples';
 import { getCustomExamples, getDisplayCode } from '~/data/custom-examples';
-
-const context7Button = useTemplateRef<Context7ButtonExpose>('context7Button');
-const { context7Ready, toggleContext7 } = useContext7([context7Button]);
 
 // Example states
 const basicPhone = ref('');

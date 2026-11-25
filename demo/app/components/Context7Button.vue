@@ -2,25 +2,14 @@
   <ClientOnly>
     <button
       v-if="variant === 'small'"
-      ref="triggerRef"
       class="context7__button small"
       type="button"
       aria-label="Open documentation AI chat"
-      :disabled="!ready"
-      @click="emit('toggle')"
     >
       <span class="context7__label">AI</span>
     </button>
     <LiquidGlass v-else actionable :width="variant === 'big' ? 184 : 124">
-      <button
-        ref="triggerRef"
-        class="context7__button"
-        :class="variant"
-        type="button"
-        aria-label="Open documentation AI chat"
-        :disabled="!ready"
-        @click="emit('toggle')"
-      >
+      <button class="context7__button" :class="variant" type="button" aria-label="Open documentation AI chat">
         <span class="context7__label">Ask Docs AI</span>
         <span class="context7__dot" aria-hidden="true" />
       </button>
@@ -31,20 +20,10 @@
 <script setup lang="ts">
 interface Context7ButtonProps {
   variant?: 'big' | 'medium' | 'small';
-  ready?: boolean;
 }
 
 withDefaults(defineProps<Context7ButtonProps>(), {
-  variant: 'medium',
-  ready: false
-});
-
-const emit = defineEmits<{ (e: 'toggle'): void }>();
-
-const triggerRef = useTemplateRef('triggerRef');
-
-defineExpose<Context7ButtonExpose>({
-  triggerRef
+  variant: 'medium'
 });
 </script>
 
@@ -65,11 +44,6 @@ defineExpose<Context7ButtonExpose>({
     cursor: pointer;
     font-weight: 500;
     letter-spacing: 0.01em;
-
-    &:disabled {
-      opacity: 0.45;
-      cursor: wait;
-    }
 
     &.big {
       padding: 1rem 2rem;
