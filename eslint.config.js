@@ -64,6 +64,8 @@ export default [
       '**/*.fork.js',
       '**/*.min.js',
       '**/*.min.css',
+      '.playwright-cli',
+      'output',
       'pnpm-lock.yaml'
     ]
   },
