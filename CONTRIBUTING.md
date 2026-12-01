@@ -196,7 +196,6 @@ phone-mask/
 │   │   │   └── public-api.ts
 │   │   ├── core/                        # /core secondary entrypoint: public-api.ts + ng-package.json
 │   │   ├── demo/                        # Angular SSR app used by browser tests
-│   │   ├── scripts/build-types.mts      # Bundled public declarations
 │   │   ├── tests/                       # unit/, e2e/ (including SSR/hydration)
 │   │   ├── angular.json
 │   │   └── ng-package.json              # ng-packagr build
