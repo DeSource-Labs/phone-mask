@@ -6,12 +6,17 @@
     "phone-mask": {
       "projectType": "library",
       "root": "",
-      "sourceRoot": "src",
+      "sourceRoot": "",
       "prefix": "phone",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
-          "options": { "project": "ng-package.json", "tsConfig": "tsconfig.json" }
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "tsconfig.json",
+            "outputPath": "dist",
+            "assets": ["CHANGELOG.md"],
+            "allowedNonPeerDependencies": ["@desource/phone-mask"]
+          }
         }
       }
     },
