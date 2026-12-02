@@ -1,6 +1,6 @@
 {
   "name": "@desource/phone-mask-angular",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "description": "Signal-based Angular phone input, directive and formatting pipe with SSR support.",
   "type": "module",
   "exports": {
