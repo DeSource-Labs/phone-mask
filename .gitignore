@@ -15,3 +15,5 @@ node_modules
 playwright-report
 test-results
 CLAUDE.md
+output
+.playwright-cli
