@@ -430,15 +430,15 @@ describe('processPaste', () => {
     expect(processPaste(event, { digits: '12', formatter })).toBeUndefined();
   });
 
-  it('returns undefined when clipboardData is missing', () => {
+  it.each([undefined, ''])('leaves paste to the browser when clipboard text is %s', (text) => {
     const formatter = createFormatter();
     const input = createInput(formatter.formatDisplay('12'));
     input.setSelectionRange(1, 1);
 
-    const event = createPasteEvent(input);
+    const event = createPasteEvent(input, text);
 
     const result = processPaste(event, { digits: '12', formatter });
-    expect(event.preventDefault).toHaveBeenCalledTimes(1);
+    expect(event.preventDefault).not.toHaveBeenCalled();
     expect(result).toBeUndefined();
   });
 

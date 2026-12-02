@@ -236,13 +236,14 @@ export function processKeydown(e: KeyboardEvent, params: ProcessKeydownParams): 
 export function processPaste(e: ClipboardEvent, params: ProcessPasteParams): PasteResult | undefined {
   if (!e.target) return;
 
-  e.preventDefault();
-
   const el = e.target as HTMLInputElement;
 
   const { digits, formatter } = params;
 
   const text = e.clipboardData?.getData('text') || '';
+  // Leave events without readable clipboard text to the browser.
+  if (!text) return;
+  e.preventDefault();
   const country = detectCountryFromPhone(text);
   if (country) {
     // A complete international number replaces the value, including its selected country.
