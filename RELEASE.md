@@ -76,9 +76,10 @@ After the release commit reaches `main`, `.github/workflows/release.yml`:
 1. installs dependencies with the frozen lockfile;
 2. verifies that every public package has the core package version;
 3. extracts the matching entry from `packages/core/CHANGELOG.md`;
-4. builds and publishes all packages to npm without package-specific Git tags;
-5. creates one Git tag named `X.Y.Z`;
-6. creates one GitHub release named `X.Y.Z` using the extracted changelog entry.
+4. adds contributor credits from every commit since the previous version in the core changelog;
+5. builds and publishes all packages to npm without package-specific Git tags;
+6. creates one Git tag named `X.Y.Z`;
+7. creates one GitHub release named `X.Y.Z` using the changelog entry and contributor credits.
 
 The workflow marks versions such as `2.0.0-beta.0` as GitHub pre-releases.
 
