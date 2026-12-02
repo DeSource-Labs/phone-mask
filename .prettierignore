@@ -12,4 +12,3 @@ pnpm-lock.yaml
 packages/core/src/data.json
 packages/core/src/data-types.ts
 packages/core/src/data.min.js
-demo/public/vendor/context7-widget.fork.js

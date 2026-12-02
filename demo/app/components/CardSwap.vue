@@ -14,7 +14,8 @@
       class="card-swap-card"
       :style="{
         width: typeof width === 'number' ? `${width}px` : width,
-        height: typeof height === 'number' ? `${height}px` : height
+        height: typeof height === 'number' ? `${height}px` : height,
+        ...initialCardStyle(index)
       }"
       @click="handleCardClick(index)"
     >
@@ -59,6 +60,10 @@ const placeNow = (el: HTMLElement, slot: Slot, skew: number) => {
     z: slot.z,
     xPercent: -50,
     yPercent: -50,
+    // Reset the components GSAP derives from the server-rendered skew matrix.
+    rotation: 0,
+    skewX: 0,
+    scale: 1,
     skewY: skew,
     transformOrigin: 'center center',
     zIndex: slot.zIndex,
@@ -84,6 +89,15 @@ const props = withDefaults(defineProps<CardSwapProps>(), {
 const emit = defineEmits<{
   'card-click': [index: number];
 }>();
+
+const initialCardStyle = (index: number) => {
+  const slot = makeSlot(index, props.cardDistance, props.verticalDistance, 3);
+  return {
+    transform: `translate(-50%, -50%) translate3d(${slot.x}px, ${slot.y}px, ${slot.z}px) skewY(${props.skewAmount}deg)`,
+    transformOrigin: 'center center',
+    zIndex: slot.zIndex
+  };
+};
 
 const containerRef = useTemplateRef('containerRef');
 const cardRefs = useTemplateRef('cardRefs');

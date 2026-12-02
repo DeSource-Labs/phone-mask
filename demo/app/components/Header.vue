@@ -33,14 +33,12 @@ watch(
         starCountRef.value,
         {
           scale: 0,
-          width: 0,
           opacity: 0
         },
         {
           scale: 1,
           opacity: 1,
           duration: 0.8,
-          width: '100%',
           ease: 'back.out(1)'
         }
       );
@@ -86,6 +84,7 @@ watch(
   font-weight: 500;
 }
 .star {
+  min-width: 4.5ch;
   display: inline-flex;
   gap: 0.3rem;
   align-items: center;

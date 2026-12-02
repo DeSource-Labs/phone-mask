@@ -12,22 +12,10 @@
             :type="social.type"
             :href="social.href"
           />
-          <Context7Button
-            ref="context7Small"
-            class="context7__small"
-            variant="small"
-            :ready="context7Ready"
-            @toggle="toggleContext7"
-          />
+          <Context7Button class="context7__small" variant="small" />
         </div>
       </LiquidGlass>
-      <Context7Button
-        ref="context7Medium"
-        class="context7__medium"
-        variant="medium"
-        :ready="context7Ready"
-        @toggle="toggleContext7"
-      />
+      <Context7Button class="context7__medium" variant="medium" />
     </div>
     <a class="legal animated-link p4" :href="Links.org" rel="nofollow noopener">2026, DESOURCE LABS LTD</a>
   </footer>
@@ -35,9 +23,6 @@
 
 <script setup lang="ts">
 const socials = socialMediaArray;
-const context7Small = useTemplateRef<Context7ButtonExpose>('context7Small');
-const context7Medium = useTemplateRef<Context7ButtonExpose>('context7Medium');
-const { context7Ready, toggleContext7 } = useContext7([context7Small, context7Medium]);
 </script>
 
 <style scoped lang="scss">

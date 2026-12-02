@@ -61,7 +61,6 @@ export default [
       '**/.angular/**',
       '**/.demo-dist/**',
       '**/coverage/**',
-      '**/*.fork.js',
       '**/*.min.js',
       '**/*.min.css',
       '.playwright-cli',

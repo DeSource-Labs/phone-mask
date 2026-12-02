@@ -1,69 +1,61 @@
 <template>
-  <ClientOnly>
-    <div
-      ref="containerRef"
-      class="glass-surface"
-      :class="[className, { 'glass-surface--actionable': actionable }]"
-      :tabindex="actionable ? 0 : -1"
-      :style="containerStyles"
-      @focus="onFocus"
-    >
-      <svg class="glass-surface__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <filter :id="filterId" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
-            <feImage ref="feImageRef" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+  <div
+    ref="containerRef"
+    class="glass-surface"
+    :class="[className, { 'glass-surface--actionable': actionable }]"
+    :tabindex="actionable ? 0 : -1"
+    :style="containerStyles"
+    @focus="onFocus"
+  >
+    <svg class="glass-surface__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter :id="filterId" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+          <feImage ref="feImageRef" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
 
-            <feDisplacementMap id="redchannel" ref="redChannelRef" in="SourceGraphic" in2="map" result="dispRed" />
-            <feColorMatrix
-              in="dispRed"
-              type="matrix"
-              values="1 0 0 0 0
+          <feDisplacementMap id="redchannel" ref="redChannelRef" in="SourceGraphic" in2="map" result="dispRed" />
+          <feColorMatrix
+            in="dispRed"
+            type="matrix"
+            values="1 0 0 0 0
                     0 0 0 0 0
                     0 0 0 0 0
                     0 0 0 1 0"
-              result="red"
-            />
+            result="red"
+          />
 
-            <feDisplacementMap
-              id="greenchannel"
-              ref="greenChannelRef"
-              in="SourceGraphic"
-              in2="map"
-              result="dispGreen"
-            />
-            <feColorMatrix
-              in="dispGreen"
-              type="matrix"
-              values="0 0 0 0 0
+          <feDisplacementMap id="greenchannel" ref="greenChannelRef" in="SourceGraphic" in2="map" result="dispGreen" />
+          <feColorMatrix
+            in="dispGreen"
+            type="matrix"
+            values="0 0 0 0 0
                     0 1 0 0 0
                     0 0 0 0 0
                     0 0 0 1 0"
-              result="green"
-            />
+            result="green"
+          />
 
-            <feDisplacementMap id="bluechannel" ref="blueChannelRef" in="SourceGraphic" in2="map" result="dispBlue" />
-            <feColorMatrix
-              in="dispBlue"
-              type="matrix"
-              values="0 0 0 0 0
+          <feDisplacementMap id="bluechannel" ref="blueChannelRef" in="SourceGraphic" in2="map" result="dispBlue" />
+          <feColorMatrix
+            in="dispBlue"
+            type="matrix"
+            values="0 0 0 0 0
                     0 0 0 0 0
                     0 0 1 0 0
                     0 0 0 1 0"
-              result="blue"
-            />
+            result="blue"
+          />
 
-            <feBlend in="red" in2="green" mode="screen" result="rg" />
-            <feBlend in="rg" in2="blue" mode="screen" result="output" />
-            <feGaussianBlur ref="gaussianBlurRef" in="output" stdDeviation="0.7" />
-          </filter>
-        </defs>
-      </svg>
+          <feBlend in="red" in2="green" mode="screen" result="rg" />
+          <feBlend in="rg" in2="blue" mode="screen" result="output" />
+          <feGaussianBlur ref="gaussianBlurRef" in="output" stdDeviation="0.7" />
+        </filter>
+      </defs>
+    </svg>
 
-      <div ref="slotRef" class="glass-surface__content">
-        <slot />
-      </div>
+    <div ref="slotRef" class="glass-surface__content">
+      <slot />
     </div>
-  </ClientOnly>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -134,6 +126,7 @@ const props = withDefaults(defineProps<GlassSurfaceProps>(), {
 });
 
 const isDarkMode = ref(true);
+const mounted = ref(false);
 const uniqueId = useId();
 const filterId = `glass-filter-${uniqueId}`;
 const redGradId = `red-grad-${uniqueId}`;
@@ -302,6 +295,7 @@ const getFallbackContainerStyles = (
 
 const containerStyles = computed(() => {
   const baseStyles = getBaseContainerStyles();
+  if (!mounted.value) return baseStyles;
 
   if (supportsSVGFilters()) {
     return getSvgContainerStyles(baseStyles);
@@ -387,6 +381,7 @@ watch([() => props.width, () => props.height], () => {
 });
 
 onMounted(async () => {
+  mounted.value = true;
   await nextTick();
   updateDisplacementMap();
   updateFilterElements();

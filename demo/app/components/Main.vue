@@ -10,7 +10,8 @@
                 src="/img/cards/cloud.svg"
                 alt="Cloud Icon"
                 quality="75"
-                width="16px"
+                width="16"
+                height="16"
                 format="webp"
                 loading="lazy"
               />
@@ -29,7 +30,8 @@
             src="/img/cards/google.png"
             alt="Google Logo"
             quality="75"
-            width="140px"
+            width="140"
+            height="140"
             format="webp"
             loading="lazy"
           />
@@ -44,7 +46,8 @@
                 src="/img/cards/code.svg"
                 alt="Code Icon"
                 quality="100"
-                width="20px"
+                width="20"
+                height="20"
                 format="webp"
                 loading="lazy"
               />
@@ -62,9 +65,12 @@
             class="card-image img-npm"
             src="/img/cards/npm.webp"
             alt="File Size Icon"
-            loading="lazy"
+            loading="eager"
+            fetchpriority="high"
+            :preload="{ fetchPriority: 'high' }"
             quality="75"
-            width="200px"
+            width="200"
+            height="200"
           />
         </div>
       </template>
@@ -77,7 +83,8 @@
                 src="/img/cards/sliders.svg"
                 alt="Sliders Icon"
                 quality="100"
-                width="16px"
+                width="16"
+                height="16"
                 format="webp"
                 loading="lazy"
               />
@@ -97,20 +104,20 @@
               src="/img/cards/nuxtjs.png"
               alt="Nuxt.js Logo"
               quality="75"
-              width="200px"
-              height="58px"
-              format="webp"
+              width="200"
+              height="47"
+              format="avif"
               loading="lazy"
             />
             <NuxtImg
               class="img-svelte"
               src="/img/cards/svelte.png"
-              alt="Vue.js Logo"
+              alt="Svelte Logo"
               quality="75"
               format="webp"
               loading="lazy"
-              width="60px"
-              height="75px"
+              width="60"
+              height="72"
             />
             <NuxtImg
               class="img-react"
@@ -119,8 +126,8 @@
               quality="75"
               format="webp"
               loading="lazy"
-              width="75px"
-              height="75px"
+              width="75"
+              height="75"
             />
             <NuxtImg
               class="img-vue"
@@ -129,8 +136,8 @@
               quality="75"
               format="webp"
               loading="lazy"
-              width="120px"
-              height="50px"
+              width="120"
+              height="42"
             />
             <NuxtImg
               class="img-ng"
@@ -139,8 +146,8 @@
               quality="75"
               format="webp"
               loading="lazy"
-              width="60px"
-              height="60px"
+              width="60"
+              height="60"
             />
           </div>
         </div>

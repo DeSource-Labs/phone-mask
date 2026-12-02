@@ -2,6 +2,11 @@ packages:
   - packages/*
   - demo
 
+minimumReleaseAgeExclude:
+  - '@desource/context7-widget@0.5.0'
+  - '@desource/context7-widget-vue@0.5.0'
+  - '@desource/context7-widget-nuxt@0.5.0'
+
 overrides:
   glob: ^14.0.6
   # Angular's OXC 0.158 fallback pins emnapi alpha.6; newer runtimes require beta.2 or beta.3.

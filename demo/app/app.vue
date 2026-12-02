@@ -16,6 +16,7 @@
   <div class="none">
     <NuxtPage />
   </div>
+  <DocsChat />
 </template>
 
 <style scoped>
