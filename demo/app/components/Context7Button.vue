@@ -4,12 +4,12 @@
       v-if="variant === 'small'"
       class="context7__button small"
       type="button"
-      aria-label="Open documentation AI chat"
+      aria-label="Ask Docs AI: open documentation chat"
     >
       <span class="context7__label">AI</span>
     </button>
     <LiquidGlass v-else actionable :width="variant === 'big' ? 184 : 124">
-      <button class="context7__button" :class="variant" type="button" aria-label="Open documentation AI chat">
+      <button class="context7__button" :class="variant" type="button" aria-label="Ask Docs AI: open documentation chat">
         <span class="context7__label">Ask Docs AI</span>
         <span class="context7__dot" aria-hidden="true" />
       </button>

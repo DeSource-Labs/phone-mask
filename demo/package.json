@@ -14,7 +14,7 @@
     "vercel-build": "pnpm --workspace-root vercel-build"
   },
   "dependencies": {
-    "@desource/context7-widget-nuxt": "^0.3.0",
+    "@desource/context7-widget-nuxt": "^0.5.0",
     "@desource/phone-mask-nuxt": "workspace:*",
     "@desource/phone-mask-vue": "workspace:*",
     "@nuxt/image": "^2.2.1",

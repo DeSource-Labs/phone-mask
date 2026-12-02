@@ -5,9 +5,16 @@ const config: NuxtConfig = {
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
   css: ['~/assets/styles/index.css'],
+  features: { inlineStyles: true },
   modules: ['@nuxt/image', '@nuxtjs/sitemap', '@desource/phone-mask-nuxt', '@desource/context7-widget-nuxt'],
 
+  image: { ipx: { maxAge: 2592000 } },
+  routeRules: {
+    '/fonts/**': { headers: { 'cache-control': 'public, max-age=2592000' } }
+  },
+
   context7Widget: {
+    lazy: true,
     defaults: {
       widgetId: 'phone-mask-docs',
       title: 'Phone Mask docs',
@@ -37,6 +44,7 @@ const config: NuxtConfig = {
       viewport: 'width=device-width, initial-scale=1',
       title: meta.title,
       link: [
+        { rel: 'preload', href: '/fonts/nunito.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
         { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
         { rel: 'icon', href: '/logo/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
         { rel: 'icon', href: '/logo/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
