@@ -1,6 +1,7 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
+    "rootDir": "../../..",
     "noEmit": false,
     "types": ["vitest/globals", "node"],
     "paths": {

@@ -194,12 +194,11 @@ phone-mask/
 │   │   │   ├── types.ts
 │   │   │   ├── style.scss
 │   │   │   └── public-api.ts
-│   │   ├── core/                        # /core secondary entrypoint: public-api.ts + ng-package.json
+│   │   ├── core/                        # /core secondary entrypoint: public-api.ts
 │   │   ├── demo/                        # Angular SSR app used by browser tests
-│   │   ├── scripts/build-types.mts      # Bundled public declarations
 │   │   ├── tests/                       # unit/, e2e/ (including SSR/hydration)
-│   │   ├── angular.json
-│   │   └── ng-package.json              # ng-packagr build
+│   │   ├── angular.json                 # @angular/build:library build
+│   │   └── package.json                 # Source entrypoints and package metadata
 │   │
 │   └── nuxt/                            # Nuxt module package
 │       ├── src/                         # module.ts + runtime/

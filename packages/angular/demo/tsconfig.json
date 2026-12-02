@@ -4,7 +4,6 @@
     "outDir": "../.demo-dist/types",
     "types": ["node"],
     "declaration": false,
-    "baseUrl": ".",
     "paths": {
       "@desource/phone-mask-angular": ["../dist"],
       "@desource/phone-mask-angular/core": ["../dist/core"]

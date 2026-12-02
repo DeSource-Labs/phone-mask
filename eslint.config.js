@@ -63,6 +63,8 @@ export default [
       '**/coverage/**',
       '**/*.min.js',
       '**/*.min.css',
+      '.playwright-cli',
+      'output',
       'pnpm-lock.yaml'
     ]
   },
