@@ -17,11 +17,11 @@ const config: NuxtConfig = {
     lazy: true,
     defaults: {
       widgetId: 'phone-mask-docs',
-      title: 'Phone Mask docs',
+      title: 'Phone Mask AI Assistant',
       launcherLabel: 'Ask Docs AI',
       placeholder: 'Ask about phone-mask...',
       initialMessage: 'Ask about **phone-mask** setup, country detection, formatting, or framework integrations.',
-      position: 'bottom-right',
+      position: 'anchor',
       closeOnOutsideClick: true,
       theme: 'dark',
       preset: 'glass',
