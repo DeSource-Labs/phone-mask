@@ -1,5 +1,17 @@
 # @desource/phone-mask
 
+## 2.1.3
+
+### Patch Changes
+
+- Core/Vue/React/Svelte/Angular/Nuxt Upgrades:
+  - Updated build, lint, test, release, framework development dependencies and pnpm to 12.25.1.
+  - Removed obsolete dependency overrides and package extensions.
+
+- Angular Upgrades:
+  - Updated development tooling to Angular 22.3.0, TypeScript 6.0.3, and Analog 3.0.1, using caret dependency ranges while retaining Angular 19–22 consumer support.
+  - Migrated library builds to `@angular/build:library`, with source entry points declared in `package.json` and build settings in `angular.json`.
+
 ## 2.1.2
 
 ### Patch Changes
