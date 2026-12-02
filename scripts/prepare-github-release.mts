@@ -1,6 +1,8 @@
 import { appendFile, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { formatContributorSections, readReleaseContributors } from './release-contributors.mts';
+
 interface PackageJson {
   name?: string;
   private?: boolean;
@@ -34,15 +36,29 @@ if (mismatchedPackages.length > 0) {
   throw new Error(`All public packages must use the core version ${version}. Mismatched packages: ${mismatches}`);
 }
 
-const changelog = await readFile(path.join(corePackageDirectory, 'CHANGELOG.md'), 'utf8');
-const releaseNotes = extractChangelogEntry(changelog, version);
+const coreChangelog = await readFile(path.join(corePackageDirectory, 'CHANGELOG.md'), 'utf8');
+const releaseNotes = extractChangelogEntry(coreChangelog, version);
 const releaseNotesPath = process.env.RELEASE_NOTES_PATH;
 
 if (!releaseNotesPath) {
   throw new Error('RELEASE_NOTES_PATH must point to the release notes output file');
 }
 
-await writeFile(releaseNotesPath, `${releaseNotes}\n`);
+const versions = [...coreChangelog.matchAll(/^##\s+(\S+)\s*$/gm)].map((match) => match[1]);
+const previousVersion = versions[versions.indexOf(version) + 1];
+if (previousVersion && !isSemver(previousVersion)) {
+  throw new Error(`Core changelog has an invalid previous version: ${previousVersion}`);
+}
+const contributors = await readReleaseContributors({
+  directory: rootDirectory,
+  version,
+  previousVersion,
+  excludedContributors: process.env.RELEASE_EXCLUDED_CONTRIBUTORS?.split(','),
+  repository: process.env.GITHUB_REPOSITORY ?? 'DeSource-Labs/phone-mask',
+  token: process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN ?? ''
+});
+
+await writeFile(releaseNotesPath, `${releaseNotes}\n\n${formatContributorSections(contributors)}\n`);
 
 if (process.env.GITHUB_OUTPUT) {
   const versionWithoutBuild = version.split('+', 1)[0];
