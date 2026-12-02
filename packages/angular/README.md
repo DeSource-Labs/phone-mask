@@ -21,7 +21,7 @@ A standalone, signal-based phone input for Angular 19–22, powered by the share
 - Country search, keyboard navigation, smart cursor handling, and paste formatting.
 - Light/dark themes, copy and clear actions, and validation feedback.
 - Optional GeoIP detection and localized country names.
-- Separate CSS and a tree-shakeable Angular Package Format build produced by `ng-packagr`.
+- Separate CSS and a tree-shakeable Angular Package Format build produced by `@angular/build:library`.
 
 ## 📦 Installation
 
