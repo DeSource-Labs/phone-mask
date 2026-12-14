@@ -1,5 +1,25 @@
 # @desource/phone-mask-angular
 
+## 2.1.4
+
+### Patch Changes
+
+- Core/Vue/React/Svelte/Angular/Nuxt Upgrades:
+  - Fixed paste handling to preserve native browser behavior when clipboard text is empty or unavailable.
+  - Added regression tests for missing clipboard data and empty clipboard text.
+  - Excluded `devDependencies` and `scripts` from published package manifests.
+  - Updated build and framework development dependencies, including Vite 8.4.2, Rolldown 1.5.0, `rolldown-plugin-dts` 0.31.0, and Sass 1.109.0.
+
+- Core Upgrades:
+  - Updated `@rollup/plugin-terser` to 1.1.0 for minified UMD builds.
+
+- Angular Upgrades:
+  - Updated Angular to 22.3.3 and Angular CLI and build tooling to 22.3.1.
+  - Scoped optional peer dependencies to prevent Vue compiler dependencies from affecting Angular builds.
+
+- Updated dependencies []:
+  - @desource/phone-mask@2.1.4
+
 ## 2.1.3
 
 ### Patch Changes
