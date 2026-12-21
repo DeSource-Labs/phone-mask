@@ -6,7 +6,7 @@
 
 Phone Mask combines automatically updated [Google libphonenumber](https://github.com/google/libphonenumber) country masks with small bundles. Its packages are highlighted below, with the best choice for bundle size identified in each ecosystem where measurements are available.
 
-Snapshot: **2026-12-15** ([Comparison script](https://github.com/DeSource-Labs/phone-mask/blob/main/scripts/update-comparison.mts), [npm Registry API](https://registry.npmjs.org/%40desource%2Fphone-mask)).
+Snapshot: **2026-12-21** ([Comparison script](https://github.com/DeSource-Labs/phone-mask/blob/main/scripts/update-comparison.mts), [npm Registry API](https://registry.npmjs.org/%40desource%2Fphone-mask)).
 
 ## Bundle size and phone data
 
@@ -22,7 +22,7 @@ _Packages without a phone data source are listed after data-backed packages; eac
 | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------: | ------------------- | ------------: | -------: | ---------: |
 | [**@desource/phone-mask**](https://www.npmjs.com/package/@desource/phone-mask) · [Repo](https://github.com/DeSource-Labs/phone-mask)       |     2026-12-14 | Included in package |        0.0 KB |   2.6 KB |     2.6 KB |
 | [intl-tel-input](https://www.npmjs.com/package/intl-tel-input) · [Repo](https://github.com/jackocnr/intl-tel-input)                        |     2026-12-04 | Included in package |        0.0 KB |  16.3 KB |    16.3 KB |
-| [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js) · [Repo](https://gitlab.com/catamphetamine/libphonenumber-js)         |     2026-12-03 | Included in package |        0.0 KB |  43.7 KB |    43.7 KB |
+| [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js) · [Repo](https://gitlab.com/catamphetamine/libphonenumber-js)         |     2026-12-17 | Included in package |        0.0 KB |  43.7 KB |    43.7 KB |
 | [awesome-phonenumber](https://www.npmjs.com/package/awesome-phonenumber) · [Repo](https://github.com/grantila/awesome-phonenumber)         |     2026-02-18 | Included in package |        0.0 KB |  74.7 KB |    74.7 KB |
 | [google-libphonenumber](https://www.npmjs.com/package/google-libphonenumber) · [Repo](https://github.com/ruimarinho/google-libphonenumber) |     2026-12-06 | Included in package |        0.0 KB | 114.8 KB |   114.8 KB |
 
@@ -61,7 +61,7 @@ Best choice for bundle size in Vue: **@desource/phone-mask-vue** (10.9 KB).
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: | -------------------------------------------------------------------------------- | ------------: | ------: | ---------: |
 | [**@desource/phone-mask-svelte**](https://www.npmjs.com/package/@desource/phone-mask-svelte) · [Repo](https://github.com/DeSource-Labs/phone-mask) |     2026-12-14 | [@desource/phone-mask](https://www.npmjs.com/package/@desource/phone-mask) (dep) |        0.0 KB | 12.0 KB |    12.0 KB |
 | [@intl-tel-input/svelte](https://www.npmjs.com/package/@intl-tel-input/svelte) · [Repo](https://github.com/jackocnr/intl-tel-input)                |     2026-12-04 | Included in package                                                              |        0.0 KB | 18.3 KB |    18.3 KB |
-| [svelte-tel-input](https://www.npmjs.com/package/svelte-tel-input) · [Repo](https://github.com/gyurielf/svelte-tel-input)                          |     2026-12-03 | [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js) (dep)       |        0.0 KB | 62.6 KB |    62.6 KB |
+| [svelte-tel-input](https://www.npmjs.com/package/svelte-tel-input) · [Repo](https://github.com/gyurielf/svelte-tel-input)                          |     2026-12-03 | [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js) (dep)       |        0.0 KB | 62.5 KB |    62.5 KB |
 
 Best choice for bundle size in Svelte: **@desource/phone-mask-svelte** (12.0 KB).
 
