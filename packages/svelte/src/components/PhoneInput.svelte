@@ -164,8 +164,11 @@
     theme: () => theme
   });
 
+  // Svelte versions before 5.16 require a string for the class attribute.
+  const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
+
   const rootClasses = $derived(
-    [
+    classes(
       'desource-phone-input',
       `size-${size}`,
       themeData.themeClass,
@@ -175,19 +178,29 @@
       withValidity && incomplete && 'is-incomplete',
       withValidity && formatterData.isComplete && 'is-complete',
       extraClass
-    ]
-      .filter(Boolean)
-      .join(' ')
+    )
+  );
+
+  const dropdownClasses = $derived(
+    classes(
+      'desource-phone-dropdown',
+      dropdownClass,
+      themeData.themeClass,
+      selectorData.dropdownOpen && 'is-open',
+      disableDefaultStyles && 'is-unstyled'
+    )
   );
 
   const actionsCount = $derived(+showCopyButton + +showClearButton + (actionsbefore ? 1 : 0));
   const canOpenDropdown = $derived(selectorData.hasDropdown && !inactive);
   const renderDropdown = $derived(selectorData.hasDropdown && (!inactive || selectorData.dropdownOpen));
 
-  const portalToBody = (node: HTMLElement) => {
+  $effect(() => {
+    const node = dropdownEl;
+    if (!node) return;
     document.body.appendChild(node);
-    return { destroy: () => node.remove() };
-  };
+    return () => node.remove();
+  });
 </script>
 
 <div
@@ -203,8 +216,7 @@
     <button
       bind:this={selectorEl}
       type="button"
-      class="pi-selector-btn"
-      class:no-dropdown={!canOpenDropdown}
+      class={classes('pi-selector-btn', !canOpenDropdown && 'no-dropdown')}
       {disabled}
       tabindex={canOpenDropdown ? undefined : -1}
       aria-label="Selected country: {countryData.country.name} {countryData.country.code}"
@@ -221,8 +233,7 @@
       <span class="pi-code">{countryData.country.code}</span>
       {#if canOpenDropdown}
         <svg
-          class="pi-chevron"
-          class:is-open={selectorData.dropdownOpen}
+          class={classes('pi-chevron', selectorData.dropdownOpen && 'is-open')}
           width="12"
           height="12"
           viewBox="0 0 12 12"
@@ -276,8 +287,7 @@
       {#if showCopyButton}
         <button
           type="button"
-          class="pi-btn pi-btn-copy"
-          class:is-copied={copyData.copied}
+          class={classes('pi-btn pi-btn-copy', copyData.copied && 'is-copied')}
           aria-label={copyData.copyAriaLabel}
           title={copyData.copyButtonTitle}
           onclick={copyData.onCopyClick}
@@ -325,10 +335,7 @@
     <div
       id={dropdownElementId}
       bind:this={dropdownEl}
-      use:portalToBody
-      class="desource-phone-dropdown {dropdownClass} {themeData.themeClass}"
-      class:is-open={selectorData.dropdownOpen}
-      class:is-unstyled={disableDefaultStyles}
+      class={dropdownClasses}
       role="dialog"
       aria-modal="false"
       aria-label="Country"
@@ -360,9 +367,11 @@
             <li
               id={getOptionId(idx)}
               role="option"
-              class="pi-option"
-              class:is-focused={idx === selectorData.focusedIndex}
-              class:is-selected={c.id === countryData.country.id}
+              class={classes(
+                'pi-option',
+                idx === selectorData.focusedIndex && 'is-focused',
+                c.id === countryData.country.id && 'is-selected'
+              )}
               aria-selected={c.id === countryData.country.id}
               title={c.name}
               onclick={() => selectorData.selectCountry(c.id)}
@@ -376,7 +385,7 @@
             </li>
           {/each}
         </ul>
-        <div class:pi-empty={selectorData.filteredCountries.length === 0} role="status">
+        <div class={selectorData.filteredCountries.length === 0 ? 'pi-empty' : undefined} role="status">
           {selectorData.filteredCountries.length === 0 ? noResultsText : ''}
         </div>
       {/if}
