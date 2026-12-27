@@ -64,3 +64,25 @@ const setup: SetupFn = (options = {}) => {
 };
 
 testPhoneInput(setup, tools);
+
+it('removes and restores the dropdown portal when the input is disabled and re-enabled', async () => {
+  const { container, rerender, unmount } = render(PhoneInput, { props: { detect: false } });
+  const selector = container.querySelector<HTMLButtonElement>('.pi-selector-btn')!;
+  const dropdowns = () => document.body.querySelectorAll(':scope > .desource-phone-dropdown');
+
+  await tools.fireEvent.click(selector);
+  expect(dropdowns()).toHaveLength(1);
+  expect(dropdowns()[0].classList.contains('is-open')).toBe(true);
+
+  await rerender({ disabled: true });
+  expect(dropdowns()).toHaveLength(0);
+  expect(selector.classList.contains('no-dropdown')).toBe(true);
+
+  await rerender({ disabled: false });
+  expect(dropdowns()).toHaveLength(1);
+  expect(dropdowns()[0].id).toBe(selector.getAttribute('aria-controls'));
+  expect(dropdowns()[0].classList.contains('is-open')).toBe(false);
+
+  unmount();
+  expect(dropdowns()).toHaveLength(0);
+});

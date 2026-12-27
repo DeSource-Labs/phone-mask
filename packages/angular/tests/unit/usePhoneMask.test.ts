@@ -1,5 +1,5 @@
 import { Component, ElementRef, signal, viewChild } from '@angular/core';
-import { render, screen } from '@testing-library/angular';
+import { cleanup, render, screen } from '@testing-library/angular';
 import { fireEvent } from '@testing-library/dom';
 import { usePhoneMask } from '@src/services/usePhoneMask.service';
 import { testUsePhoneMask, type UsePhoneMaskSetupOptions } from '@common/tests/unit/usePhoneMask';
@@ -173,7 +173,7 @@ it('follows an optional view query through removal and recreation without a sync
   fireEvent.keyDown(replacement, { key: 'Backspace' });
   await fixture.whenStable();
   expect(host.onChange).toHaveBeenCalledExactlyOnceWith('');
-  fixture.destroy();
+  cleanup();
   fireEvent.input(replacement, { target: { value: '4155550199' } });
   expect(host.onChange).toHaveBeenCalledTimes(1);
 });

@@ -11,7 +11,7 @@ minimumReleaseAgeExclude:
   - '@desource/context7-widget-nuxt@0.5.0'
 
 overrides:
-  # js-beautify requires vulnerable glob 13. Reuse glob 14 from rimraf and @vercel/nft.
+  # js-beautify requires vulnerable glob 13. Reuse glob 14 from @vercel/nft.
   'js-beautify@2.0.3>glob': ^14.0.9
   # Angular's OXC fallback pins emnapi alpha.6. The last compatible runtime is 1.2.5.
   '@oxc-parser/binding-wasm32-wasi@0.158.0>@napi-rs/wasm-runtime': 1.2.5
