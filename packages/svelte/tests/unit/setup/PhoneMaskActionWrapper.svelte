@@ -13,4 +13,5 @@
   } = $props();
 </script>
 
+<!-- svelte-ignore action_deprecated (This fixture tests the legacy action for Svelte versions before 5.29.) -->
 <svelte:element this={tag} value={initialValue} use:phoneMask={options} />
