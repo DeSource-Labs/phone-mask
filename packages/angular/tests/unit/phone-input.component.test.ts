@@ -1,7 +1,7 @@
 import { Component, signal, viewChild, type Type } from '@angular/core';
 import type { CountryKey } from '@desource/phone-mask';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { render, screen } from '@testing-library/angular';
+import { cleanup, render, screen } from '@testing-library/angular';
 import { fireEvent } from '@testing-library/dom';
 import { PhoneInputComponent } from '@src/components/phone-input/phone-input.component';
 import { testPhoneInput, type SetupOptions } from '@common/tests/unit/PhoneInput';
@@ -61,7 +61,7 @@ async function setup(options: SetupOptions = {}) {
       onCopy,
       onFocus,
       onBlur,
-      unmount: () => fixture.destroy()
+      unmount: cleanup
     };
   }
   const { fixture, container } = await render(PhoneInputComponent, {
@@ -85,7 +85,7 @@ async function setup(options: SetupOptions = {}) {
     onCopy,
     onFocus,
     onBlur,
-    unmount: () => fixture.destroy()
+    unmount: cleanup
   };
 }
 
@@ -292,7 +292,7 @@ describe('PhoneInput signal bindings and lifecycle', () => {
     await fixture.whenStable();
     expect(document.body.querySelectorAll('.desource-phone-dropdown')).toHaveLength(1);
     expect(document.getElementById('second-phone')).not.toBeNull();
-    fixture.destroy();
+    cleanup();
     expect(document.body.querySelectorAll('.desource-phone-dropdown')).toHaveLength(0);
   });
 });
